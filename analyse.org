@@ -1,5 +1,6 @@
 #+title: Analysis
 #+PROPERTY: header-args:jupyter-python :session jupyter :results raw drawer :async yes :tangle analyse.py :comments org :display :display text/plain text/html
+#+STARTUP: show2levels
 
 * Elisp for running code in this file                              :noexport:
 
@@ -13,10 +14,12 @@
   ;; org-babel-get-src-block-info returns lang, code_src, and header
   ;; params; Use nth 2 to get the params and then retrieve the :tangle
   ;; to get the filename
-  (setq tg/tangled-file-name (expand-file-name (assoc-default :tangle (nth 2 (org-babel-get-src-block-info)))))
+  (setq tg/tangled-file-name
+        (expand-file-name
+         (assoc-default :tangle (nth 2 (org-babel-get-src-block-info)))))
 
   ;; tangle the src block at point 
-  (org-babel-tangle '(4))
+  (org-babel-tangle)
   (org-edit-special)
 
   ;; Now we should be in the special edit buffer with python-mode. Set
@@ -261,13 +264,13 @@ for dataset in sorted(input_data.keys()):
 #+RESULTS:
 :results:
 [[file:./.ob-jupyter/74c2fc9956a2319c160251b7536ee09a6198de23.png]]
-: <ggplot: (701682785)>
+: <ggplot: (672325407)>
 [[file:./.ob-jupyter/774192f2e90b5761e1390c3f023a4bdf626888bb.png]]
-: <ggplot: (782818890)>
+: <ggplot: (701206114)>
 [[file:./.ob-jupyter/0cd72a16d0314308c8df34492f720453ce8e5148.png]]
-: <ggplot: (782822893)>
+: <ggplot: (694404982)>
 [[file:./.ob-jupyter/3823e07adde0d76aa29dad67d0799e0188fd9438.png]]
-: <ggplot: (712939971)>
+: <ggplot: (694410766)>
 :end:
 
 * Model diagnostics
@@ -343,13 +346,13 @@ for dataset in input_data.keys():
 #+RESULTS:
 :results:
 [[file:./.ob-jupyter/d0baf991afdcdf7710185d629f9b06a31e1a16d7.png]]
-: <ggplot: (701034581)>
+: <ggplot: (721602089)>
 [[file:./.ob-jupyter/cb0efa2972d0d5d8d7ffff954d649d78fb697f8b.png]]
-: <ggplot: (778916294)>
+: <ggplot: (701206051)>
 [[file:./.ob-jupyter/00ce4897e53e9f319fe7701b1844d7dc1171f052.png]]
-: <ggplot: (697564914)>
+: <ggplot: (694542120)>
 [[file:./.ob-jupyter/c80f9897cd5513bad6f0f9c7a99ffcce98136de2.png]]
-: <ggplot: (782858219)>
+: <ggplot: (725372094)>
 :end:
 
 From these checks we can see that our prior model covers all the observed data,
@@ -368,13 +371,13 @@ for dataset in input_data.keys():
 #+RESULTS:
 :results:
 [[file:./.ob-jupyter/507493788cc5ea1f3aff533f8089747351523ce6.png]]
-: <ggplot: (695375281)>
+: <ggplot: (687138372)>
 [[file:./.ob-jupyter/865dde997128dc07454908512ca2735f4daa80f8.png]]
-: <ggplot: (701203180)>
+: <ggplot: (721602362)>
 [[file:./.ob-jupyter/782f88bdc9b8c5fec888509ae40f6b4335e74679.png]]
-: <ggplot: (710754854)>
+: <ggplot: (694466107)>
 [[file:./.ob-jupyter/63af5f70fc80c10ebe3f327ee9110144bc688cd2.png]]
-: <ggplot: (710818753)>
+: <ggplot: (687709133)>
 :end:
 
 
@@ -409,8 +412,6 @@ The posterior predictive samples more or less agree with the observed data - gre
 The analysis up to this point suggests that the statistical model had no
 computational problems and that it is reasonably well specified, i.e. it
 adequately describes the data. Now we can see what its parameters say.
-
-** Sigmas
 
 ** Clonal variation effect parameters: random vs targeted
 The main aim of the study was to investigate whether the method affected
@@ -469,17 +470,8 @@ productivity and fold expansion of each clone relative to the protein ETN,
 normalising the results by the overall average for each aternative protein.
 
 We found that 95% of non-ETN posterior draws were within about 23% of the
-normalised ETN fold expansion value, and within 90% of the normalised ETN
+normalised ETN fold expansion value, and within about 90% of the normalised ETN
 specific productivity value.
-
-
-For each medium/protein combination, we compared the this 
-with the
-
-draws for fold expansion and
-specific productivity per medium/protein combination with the mean of the
-protein, then comparing the value
-
 
 #+begin_src jupyter-python :display
 plot_fe = plot_relative_yhats(posteriors["protein-fe"].posterior, "fe")
@@ -496,3 +488,4 @@ plot_sp.savefig("results/plots/response_to_media_sp.png")
 [[file:./.ob-jupyter/9d4bfa8e4d558989d02758b2f9857c5a9ba225b6.png]]
 [[file:./.ob-jupyter/3d8194bdce8baaa522b63fcfdc59d12de5918f14.png]]
 :end:
+
