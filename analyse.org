@@ -264,13 +264,13 @@ for dataset in sorted(input_data.keys()):
 #+RESULTS:
 :results:
 [[file:./.ob-jupyter/74c2fc9956a2319c160251b7536ee09a6198de23.png]]
-: <ggplot: (672325407)>
+: <ggplot: (352064615)>
 [[file:./.ob-jupyter/774192f2e90b5761e1390c3f023a4bdf626888bb.png]]
-: <ggplot: (701206114)>
+: <ggplot: (684443691)>
 [[file:./.ob-jupyter/0cd72a16d0314308c8df34492f720453ce8e5148.png]]
-: <ggplot: (694404982)>
+: <ggplot: (684757686)>
 [[file:./.ob-jupyter/3823e07adde0d76aa29dad67d0799e0188fd9438.png]]
-: <ggplot: (694410766)>
+: <ggplot: (694564579)>
 :end:
 
 * Model diagnostics
@@ -346,13 +346,13 @@ for dataset in input_data.keys():
 #+RESULTS:
 :results:
 [[file:./.ob-jupyter/d0baf991afdcdf7710185d629f9b06a31e1a16d7.png]]
-: <ggplot: (721602089)>
+: <ggplot: (352060344)>
 [[file:./.ob-jupyter/cb0efa2972d0d5d8d7ffff954d649d78fb697f8b.png]]
-: <ggplot: (701206051)>
+: <ggplot: (690632437)>
 [[file:./.ob-jupyter/00ce4897e53e9f319fe7701b1844d7dc1171f052.png]]
-: <ggplot: (694542120)>
+: <ggplot: (401817243)>
 [[file:./.ob-jupyter/c80f9897cd5513bad6f0f9c7a99ffcce98136de2.png]]
-: <ggplot: (725372094)>
+: <ggplot: (352065269)>
 :end:
 
 From these checks we can see that our prior model covers all the observed data,
@@ -371,13 +371,13 @@ for dataset in input_data.keys():
 #+RESULTS:
 :results:
 [[file:./.ob-jupyter/507493788cc5ea1f3aff533f8089747351523ce6.png]]
-: <ggplot: (687138372)>
+: <ggplot: (397912818)>
 [[file:./.ob-jupyter/865dde997128dc07454908512ca2735f4daa80f8.png]]
-: <ggplot: (721602362)>
+: <ggplot: (683549078)>
 [[file:./.ob-jupyter/782f88bdc9b8c5fec888509ae40f6b4335e74679.png]]
-: <ggplot: (694466107)>
+: <ggplot: (684435559)>
 [[file:./.ob-jupyter/63af5f70fc80c10ebe3f327ee9110144bc688cd2.png]]
-: <ggplot: (687709133)>
+: <ggplot: (382036539)>
 :end:
 
 
@@ -485,7 +485,7 @@ plot_sp.savefig("results/plots/response_to_media_sp.png")
 :results:
 : /Users/tedgro/Code/clonal_variation/.venv/lib/python3.10/site-packages/plotnine/guides/guides.py:187: PlotnineWarning: Cannot generate legend for the 'color' aesthetic. Make sure you have mapped a variable to it
 : /Users/tedgro/Code/clonal_variation/.venv/lib/python3.10/site-packages/plotnine/guides/guides.py:187: PlotnineWarning: Cannot generate legend for the 'color' aesthetic. Make sure you have mapped a variable to it
-[[file:./.ob-jupyter/9d4bfa8e4d558989d02758b2f9857c5a9ba225b6.png]]
-[[file:./.ob-jupyter/3d8194bdce8baaa522b63fcfdc59d12de5918f14.png]]
+[[file:./.ob-jupyter/5132a49112ad66207d262a6d86869a364822c4ab.png]]
+[[file:./.ob-jupyter/42de9d0d5450224fa9f742291d34fe1803f9150a.png]]
 :end:
 

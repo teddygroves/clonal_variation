@@ -251,8 +251,9 @@ def plot_relative_yhats(posterior: xr.Dataset, ycol: str) -> plt.Figure:
     f = plot.draw()
     f.axes[0].text(
         0,
-        -200,
+        -0.02,
         f"95% of posterior draws in range [{q1}, {q2}]",
+        transform=f.axes[0].transAxes,  # use the axis coordinates
         fontsize="x-small",
         horizontalalignment="left",
     )
