@@ -12,7 +12,7 @@ following commands:
 
 - `python prepare_data.py`
 - `python sample.py`
-- `jupyter execute investigate.ipynb`
+- `jupyter execute analyse.ipynb`
 
 # How to create a pdf report
 
